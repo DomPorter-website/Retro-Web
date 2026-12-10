@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<HEAD>
+    <meta charset="UTF-8">
+    <meta name= "viewport" content="width=device-width, initial-scale=1.0">
+            
+    <TITLE>Cart</title>
+                
+    <link href="styles.css" rel="stylesheet" type="text/css">
+        
+</HEAD>
+<Body>
+<div class="image-container">
+  <img class="banner" src="images/banner.jpeg.jpeg" style="width: 200px;height: 200px;">
+</div>
+
+<div class ="navbar">
+    <a href="index.html" class="navbar">Home</a>
+    <a href="about.html" class="navbar">About</a>
+    <a href="contact.html" class="navbar">Contact</a>
+    <a href="product.html" class="navbar">Product</a>
+    <a href="cart.html" class="navbar">Cart</a>
+<br>
+<br>
+
+</div>
+
+<div class="cart">
+<h1>Shopping Basket
+<br>
+<br></h1>
+<div class="item">
+<img src="images/PlayStation2.jpeg.jpg" style="width: 300px;height: 300px;" alt="PlayStation2"> 
+<span>PlayStation2</span>
+<span>£85</span>
+<button id="addToCartBtn" onClick="addToCart(85)"> Add to cart </button>
+<br>
+<br>
+</div>
+<div class="item">
+<img src="images/XboxClassic.jpeg.jpg" style="width: 300px;height: 300px;" alt="Classic Xbox">
+<span>Classic Xbox</span>
+<span>£160</span>
+<button id="addToCartBtn" onClick="addToCart(160)"> Add to cart </button>
+<br>
+<br>
+</div>
+<div class="item">
+<img src="images/SimpsonsHitandRun.jpeg.jpeg" style="width: 300px;height: 300px;" alt= "SimpsonsHitandRun">
+<span>The Simpsons Hit and Run</span>
+<span>£30</span>
+<button id="addToCartBtn" onClick="addToCart(30)"> Add to cart </button>
+</div>
+
+<div class="Total">
+    Total:£<span id="total"> 0.00 </span>
+
+</div>
+
+<div>
+
+<button onclick="window.location.href='payment.html'">
+    Confirm Order and Payment
+
+</button>
+</div>
+<script>
+
+let total = 0;
+
+function addToCart(price) {
+    total += price;
+    document.getElementById('total').innerText = total.toFixed(2);
+}
+
+</script>
+
+<script>
+document.getElementById('addToCartBtn').addEventListener('click', function()
+{
+var sound = document.getElementById('cartSound');
+sound.play();
+});
+
+</script>
+
+</body>
+<audio id="cartSound" scr="applepay.mp3" preload="auto"> </audio>
+
+
+</Body>
+
+</HTML>
